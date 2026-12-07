@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Querschnitt berechnen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+/* VOICE  Arbeit/Lernen: Rechner zur Abhandlung, Schwester der Simulation
+   IDEA   Querschnittslehre: Kupferleiter der Größe nach, jede Prüfung schiebt den Balken bis zu ihrem Leiter
+   PICTURE sechs Kupferquerschnitte im wahren Größenverhältnis, darunter drei Balken; der längste entscheidet
+   COLOUR weiß, Kupfer, Aderblau für Auswahl und Ergebnis; Rot nur für Fehler
+   TYPE   Barlow (DIN-Schrift-Verwandte)
+   LAYOUT Titel, links Eingaben, rechts Ergebnis mit Bild; darunter Rechenweg und Tabelle; Handy gestapelt */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181b);--ink:light-dark(#191c1f,#eef0f1);--mut:light-dark(#555d64,#a9b1b8);--line:light-dark(#d3d7da,#3a4147);--soft:light-dark(#f1f3f4,#20252a);--blue:light-dark(#0b5cab,#6cb2f5);--onblue:light-dark(#fff,#0b1622);--sel:light-dark(#e3effa,#1b2f43);--brown:light-dark(#7b4420,#c98a5c);--cu:light-dark(#c8723a,#dd8d55);--cu2:light-dark(#e2a983,#8c5633);--bad:light-dark(#bf1d1d,#ff7b74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,button,.big,.dsp{font-family:"Barlow Semi Condensed",Barlow,"Segoe UI",sans-serif}
+h1{font-size:clamp(29px,3.2vw,37px);font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:22px;font-weight:600;line-height:1.2;margin:0}
+sub{font-size:.7em;line-height:0}
+a{color:var(--blue);text-underline-offset:3px}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(16px,2vw)}
+.nw{white-space:nowrap}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding-block:22px 18px;display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:end}
+.top p{margin:6px 0 0;color:var(--mut);max-width:58ch}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+.pre button,.seg button{min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
+.pre button:hover,.seg button:hover{border-color:var(--blue);color:var(--blue)}
+.pre button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+@media(min-width:1080px){.top{flex-wrap:nowrap}.pre{flex:none}}
+@media(max-width:600px){.top{padding-block:16px 12px}.pre{display:grid;grid-template-columns:1fr 1fr;width:100%}.pre button{padding:4px 6px;line-height:1.15}}
+</style>
+<header class="in top">
+  <div><h1>Welchen Querschnitt braucht die Leitung?</h1>
+  <p>Drei Prüfungen liefern je einen Mindestquerschnitt. Der größte gilt, aufgerundet auf den nächsten Normquerschnitt.</p></div>
+  <div class="pre" id="pre" role="group" aria-label="Beispiele">
+    <button data-p="beispiel">3,5 kW, 25 m</button>
+    <button data-p="reserve">Mit Reserve</button>
+    <button data-p="gebuendelt">Gebündelt in Dämmwand</button>
+    <button data-p="drehstrom">Drehstrom 11 kW</button>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px clamp(24px,4vw,56px);padding-bottom:36px;align-items:start}
+.main{grid-template-rows:auto 1fr}.res{grid-column:2;grid-row:1}.wy{grid-column:2;grid-row:2}.wy h2{margin-bottom:6px}
+.ctl{grid-column:1;grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;gap:13px 12px}
+.ctl .full,.ctl h2{grid-column:1/-1}
+.ctl h2{padding-top:6px}
+.ans{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:center;background:var(--blue);color:var(--onblue);border-radius:8px;padding:16px 24px}
+.ans.err{background:var(--bad)}
+.big{font-size:clamp(46px,7vw,76px);font-weight:700;line-height:1;white-space:nowrap;letter-spacing:-.02em}
+.ans b{font:600 22px/1.25 "Barlow Semi Condensed",Barlow,sans-serif;display:block}
+.lad{position:relative;margin-top:16px;display:grid;grid-template-columns:200px repeat(6,minmax(0,1fr));row-gap:0}
+.lad .hl{grid-row:1/6;background:var(--sel);border-radius:8px;transition:grid-column .2s}
+.lad .disc{grid-row:1;height:112px;display:grid;place-items:center}
+.lad .disc i{display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3b68a,#cf7a41 45%,#a85a28);box-shadow:0 0 0 4px light-dark(#8a4b22,#5d3116)}
+.lad .q{grid-row:2;text-align:center;font:600 18px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;padding-bottom:10px;white-space:nowrap}
+.lad .q.on{color:var(--blue)}
+.lad .lab{grid-column:1;align-self:center;padding:10px 12px 10px 0;line-height:1.25}
+.lad .lab b{display:block;font-weight:600}.lad .lab span{color:var(--mut);font-size:15px}
+.lad .bar{align-self:center;height:34px;border-radius:4px;background:var(--cu2);transition:all .2s}
+.lad .bar.win{background:var(--cu)}.lad .bar.bad{background:repeating-linear-gradient(45deg,var(--bad) 0 8px,transparent 8px 14px);border:2px solid var(--bad)}
+.lad .rule{grid-column:1/-1;border-top:1px solid var(--line)}
+.lad .corner{grid-column:1;grid-row:1/3;align-self:end;padding-bottom:10px;color:var(--mut);font-size:15px;line-height:1.3}
+.out{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 24px;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.out dt{color:var(--mut);font-size:15px;line-height:1.3}.out dd{margin:0;font:600 20px/1.3 "Barlow Semi Condensed",Barlow,sans-serif;white-space:nowrap}
+.hint{margin:14px 0 0;padding:10px 14px;background:var(--soft);border-radius:6px}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}.main{grid-template-rows:none}.res,.ctl,.wy{grid-column:1;grid-row:auto}.ctl{grid-template-columns:repeat(4,minmax(0,1fr))}.ctl .w2{grid-column:span 2}}
+@media(max-width:600px){.ctl{grid-template-columns:1fr 1fr}.ctl .w2{grid-column:auto}.ans{position:sticky;top:0;z-index:5;margin-inline:-16px;border-radius:0;padding:8px 16px;gap:2px 16px}.big{font-size:34px}.ans b{font-size:17px}.ans span{font-size:14px;line-height:1.3}.lad{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:6px}.lad .disc{height:72px}.lad .hl{grid-row:1/9}.lad .lab{grid-column:1/-1;padding:8px 0 3px;display:flex;justify-content:space-between;gap:10px;position:relative}.lad .lab b{display:inline}.lad .bar{height:24px;margin-bottom:8px}.lad .q{font-size:16px;padding-bottom:4px}.lad .corner{display:none}.out{grid-template-columns:1fr 1fr}}
+</style>
+<main class="in main">
+<section class="res" aria-label="Ergebnis">
+  <div class="ans" id="ans" aria-live="polite"><div class="big" id="big"></div><div><b id="ah"></b><span id="at"></span></div></div>
+  <div class="lad" id="lad"></div>
+  <dl class="out" id="out"></dl>
+  <p class="hint" id="hint"></p>
+</section>
+
+<style>
+.ctl label,.lb{display:block;font-weight:600;line-height:1.25;margin-bottom:4px}
+select,input[type=number]{width:100%;min-height:44px;font:16px Barlow,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 45%,var(--bg));border-radius:6px;padding:0 10px}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:0 6px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:center}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(var(--brown) 0 0) 0/var(--f,50%) 100% no-repeat var(--line)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(var(--brown) 0 0) 0/var(--f,50%) 100% no-repeat var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--bg);border:6px solid var(--cu)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--bg);border:6px solid var(--cu)}
+</style>
+<section class="ctl" aria-label="Eingaben">
+  <h2>Verbraucher</h2>
+  <div class="w2"><label for="sys">Stromart</label><select id="sys"><option value="ac">Wechsel 230 V</option><option value="3p">Dreh 400 V</option><option value="dc">Gleichstrom</option></select></div>
+  <div class="w2"><div class="lb" id="lm">Bekannt ist</div><div class="seg" id="mode" role="group" aria-labelledby="lm"><button data-m="P">Leistung</button><button data-m="I">Strom</button></div></div>
+  <div id="fP"><label for="P">Leistung in kW</label><input type="number" id="P" min="0.01" max="44" step="any"></div>
+  <div id="fI"><label for="I">Strom in A</label><input type="number" id="I" min="0.1" max="63" step="any"></div>
+  <div id="fC"><label for="cos">cos φ</label><input type="number" id="cos" min="0.3" max="1" step="0.01"></div>
+  <div id="fU"><label for="U">Spannung in V</label><input type="number" id="U" min="5" max="1000" step="any"></div>
+  <div class="full"><label for="L">Leitungslänge in m (einfach)</label><div class="rr"><input type="range" id="LR" min="1" max="100" aria-label="Leitungslänge in Metern"><input type="number" id="L" min="1" max="500" step="any"></div></div>
+  <h2>Sicherung und Verlegung</h2>
+  <div class="w2"><label for="In">Sicherung</label><select id="In"><option value="0">Automatisch</option></select></div>
+  <div class="w2"><label for="ch">Charakteristik</label><select id="ch"><option value="B">Typ B</option><option value="C">Typ C</option></select></div>
+  <div class="full"><label for="ver">Verlegeart</label><select id="ver"><option value="A1">A1 – Einzeladern im Rohr in Dämmwand</option><option value="A2">A2 – Leitung im Rohr in Dämmwand</option><option value="B1">B1 – Einzeladern im Rohr an/in der Wand</option><option value="B2">B2 – Leitung im Rohr an/in der Wand</option><option value="C">C – Leitung direkt auf/unter Putz</option></select></div>
+  <div class="w2"><label for="tmp">Umgebung</label><select id="tmp"><option value="20">20 °C</option><option value="25">25 °C</option><option value="30">30 °C</option><option value="35">35 °C</option><option value="40">40 °C</option></select></div>
+  <div class="w2"><label for="hf">Häufung</label><select id="hf"><option value="1">1 Leitung</option><option value="2">2 Leitungen</option><option value="3">3 Leitungen</option><option value="4">4 Leitungen</option></select></div>
+  <h2>Spannungsfall und Netz</h2>
+  <div class="w2"><label for="du">Zulässig in %</label><input type="number" id="du" min="0.5" max="10" step="0.1"></div>
+  <div class="w2"><label for="duv">Davon vor Verteiler</label><input type="number" id="duv" min="0" max="5" step="0.1"></div>
+  <div class="w2"><label for="warm">Leitung</label><select id="warm"><option value="0">Kalt (20 °C)</option><option value="1">Warm (70 °C)</option></select></div>
+  <div class="w2" id="fZ"><label for="zv">Vorimpedanz in Ω</label><input type="number" id="zv" min="0.05" max="3" step="0.05"></div>
+</section>
+
+<style>
+.low{padding-block:6px 40px}
+.low h2{margin-bottom:12px}
+table{width:100%;border-collapse:collapse}
+th{font-weight:600;text-align:left;color:var(--mut);font-size:15px;line-height:1.25;vertical-align:bottom}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th:first-child,td:first-child{padding-left:0}
+.way td:first-child{font-weight:600;width:22%}.way td:last-child{font:600 19px/1.3 "Barlow Semi Condensed",Barlow,sans-serif;white-space:nowrap;text-align:right;padding-right:0}.way th:last-child{text-align:right;padding-right:0}
+.way tr.win td:last-child{color:var(--brown)}
+.fr{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px 1px}.fr>span:last-child{padding:1px 4px 0}
+.eq{display:block;margin:3px 0}
+.iz td,.iz th{text-align:center;font-variant-numeric:tabular-nums}.iz td:first-child,.iz th:first-child{text-align:left}
+.iz tr.on td{background:var(--sel)}.iz tr.on td:first-child{box-shadow:-10px 0 0 var(--sel)}
+.iz td.hit{background:var(--blue)!important;color:var(--onblue);font-weight:600}
+.iz td.no{color:var(--mut);text-decoration:line-through}
+.note{color:var(--mut);font-size:15px;max-width:76ch;margin:12px 0 0}
+@media(max-width:700px){.way thead{display:none}.way tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.way td{border:0;padding:2px 0}.way td:first-child{width:auto}.way td:last-child{text-align:left}.iz{font-size:15px}.iz th,.iz td{padding:9px 2px}.iz .hm{display:none}}
+</style>
+<section class="wy"><h2>Rechenweg mit deinen Werten</h2>
+    <table class="way"><thead><tr><th>Schritt</th><th>Formel</th><th>Eingesetzt</th><th>Ergebnis</th></tr></thead><tbody id="way"></tbody></table></section>
+</main>
+
+
+<section class="in low">
+  <div><h2>Strombelastbarkeit I<sub>Z</sub> bei <span id="izn"></span> belasteten Adern</h2>
+    <table class="iz"><thead><tr id="izh"></tr></thead><tbody id="izb"></tbody></table>
+    <p class="note" id="izt"></p>
+    <p class="note">Grundlagen: Strombelastbarkeit nach DIN VDE 0298-4 für PVC-isoliertes Kupfer bei 30 °C, umgerechnet mit den Faktoren für Temperatur und Häufung. Spannungsfall nach DIN 18015-1 mit κ = 56 m/(Ω·mm²), warm rund 47. Abschaltung in 0,4 s im TN-System 230/400 V nach DIN VDE 0100-410 und 0100-600 (2/3-Methode), Kurzschlussfestigkeit mit k = 115 A·√s/mm². Der Rechner dient zum Lernen und Überschlagen und ersetzt weder Planung noch Messung.</p>
+    <p class="note">Mehr dazu: <a href="https://github.com/RwHexa/AbsichLeitung">Abhandlung „Normgerechte Absicherung einer 1,5-mm²-Leitung“</a> und <a href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR">Simulation zur Leitungsabsicherung</a></p></div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id),Q=[1.5,2.5,4,6,10,16],LS=[6,10,13,16,20,25,32,40,50,63],E=1e-9;
+const TAB={2:{A1:[15.5,19.5,26,34,46,61],A2:[15.5,18.5,25,32,43,57],B1:[17.5,24,32,41,57,76],B2:[16.5,23,30,38,52,69],C:[19.5,27,36,46,63,85]},
+3:{A1:[13.5,18,24,31,42,56],A2:[13,17.5,23,29,39,52],B1:[15.5,21,28,36,50,68],B2:[15,20,27,34,46,62],C:[17.5,24,32,41,57,76]}};
+const F1={20:1.12,25:1.06,30:1,35:.94,40:.87},F2={1:1,2:.8,3:.7,4:.65};
+const VN={A1:'Einzeladern im Rohr, Dämmwand',A2:'Leitung im Rohr, Dämmwand',B1:'Einzeladern im Rohr, Wand',B2:'Leitung im Rohr, Wand',C:'direkt auf/unter Putz'};
+const base={mode:'P',sys:'ac',P:3.5,I:16,cos:1,U:24,L:25,In:0,ch:'B',ver:'C',tmp:30,hf:1,du:3,duv:0,warm:0,zv:.5};
+const PRE={beispiel:{},reserve:{duv:.5,warm:1},gebuendelt:{L:10,ver:'A2',hf:3},drehstrom:{sys:'3p',P:11,L:20,ver:'B2'}};
+const IDS=['sys','P','I','cos','U','L','In','ch','ver','tmp','hf','du','duv','warm','zv'];
+let mode='P',preset='beispiel';
+$('In').innerHTML+=LS.map(v=>`<option value="${v}">${v} A</option>`).join('');
+const f=(n,d=1)=>n.toFixed(d).replace('.',','),a=(n,d=2)=>String(+n.toFixed(d)).replace('.',','),fr=(x,y)=>`<span class="fr"><span>${x}</span><span>${y}</span></span>`;
+const clamp=(v,e)=>Math.min(+e.max,Math.max(+e.min,v)),num=id=>{const e=$(id),v=parseFloat(String(e.value).replace(',','.'));return Number.isFinite(v)?clamp(v,e):+e.min};
+
+function read(){
+  const p={mode,sys:$('sys').value,ch:$('ch').value,ver:$('ver').value,tmp:+$('tmp').value,hf:+$('hf').value,warm:+$('warm').value,sel:+$('In').value};
+  for(const k of ['P','I','cos','L','du','duv','zv'])p[k]=num(k);
+  p.U=p.sys==='ac'?230:p.sys==='3p'?400:num('U');
+  if(p.sys==='dc')p.cos=1;
+  p.k=p.sys==='3p'?Math.sqrt(3):2;p.n=p.sys==='3p'?3:2;p.f=F1[p.tmp]*F2[p.hf];
+  p.IB=mode==='P'?p.P*1000/(p.U*p.cos*(p.sys==='3p'?Math.sqrt(3):1)):p.I;
+  p.In=p.sel||LS.find(v=>v>=p.IB-E)||0;
+  return p;
+}
+const up=x=>Q.findIndex(q=>q>=x-E);
+function calc(p){
+  const kap=p.warm?56/1.2:56,dV=Math.max(0,p.du-p.duv)/100*p.U,tab=TAB[p.n][p.ver];
+  const need=p.In/p.f,i1=tab.findIndex(v=>v>=need-E);
+  const A2=dV>0?p.k*p.L*p.IB*p.cos/(kap*dV):Infinity,i2=up(A2);
+  const Ia=(p.ch==='B'?5:10)*p.In,zl=2/3*230/Ia,A3=zl>p.zv?2*p.L/(56*(zl-p.zv)):Infinity,A4=Ia*Math.sqrt(.4)/115,i3=p.sys==='dc'?0:up(Math.max(A3,A4));
+  const idx=[i1,i2,i3].includes(-1)?-1:Math.max(i1,i2,i3);
+  return {kap,dV,tab,need,i1,A2,i2,Ia,zl,A3,A4,i3,idx};
+}
+
+function update(){
+  const p=read(),dc=p.sys==='dc';
+  $('fP').hidden=mode!=='P';$('fI').hidden=mode!=='I';$('fC').hidden=dc;$('fU').hidden=!dc;$('fZ').hidden=dc;$('ch').disabled=dc;
+  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+  document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===preset));
+  $('LR').value=p.L;$('LR').style.setProperty('--f',Math.min(100,(p.L-1)/.99)+'%');
+  const r=calc(p),A=Q[r.idx],ok=r.idx>=0,fuse=dc?`${p.In} A`:p.ch+p.In,core=dc?2:p.n===3?5:3;
+  const small=p.In&&p.In<p.IB-E,none=!p.In,err=small||none||!ok;
+  // Ergebnis
+  const N=['die Strombelastbarkeit','der Spannungsfall','die Abschaltung bei Kurzschluss'],ix=[r.i1,r.i2,r.i3];
+  let head,txt,big;
+  if(none){big='–';head='Strom zu groß';txt=`Der Betriebsstrom von ${f(p.IB)} A liegt über 63 A. So weit reicht dieser Rechner nicht.`}
+  else if(small){big='–';head='Sicherung zu klein';txt=`Der Betriebsstrom (${f(p.IB)} A) ist größer als die Sicherung (${p.In} A). Wähle eine größere oder „Automatisch“.`}
+  else if(!ok){const w=N.filter((_,i)=>ix[i]<0);big='> 16 mm²';head='Über 16 mm² nötig';txt=r.A3===Infinity&&!dc?`Die Vorimpedanz (${f(p.zv,2)} Ω) liegt über der Grenze von ${f(r.zl,2)} Ω. Dann hilft auch ein größerer Querschnitt nicht, die Sicherung schaltet nicht rechtzeitig ab.`:r.dV<=0?'Vor dem Verteiler ist der zulässige Spannungsfall schon verbraucht.':`Es entscheidet ${w.join(' und ')}. Kürzere Leitung oder andere Verlegung prüfen.`;if(r.A3===Infinity&&!dc||r.dV<=0){big='–';head='So nicht lösbar'}}
+  else{big=a(A)+' mm²';head=dc?`2 × ${a(A)} mm² Kupfer, ${fuse} Sicherung`:`${/1/.test(p.ver)?'Einzeladern H07V,':'NYM-J'} ${core} × ${a(A)} mm² mit ${fuse}`;
+    const w=N.filter((_,i)=>ix[i]===r.idx&&!(dc&&i===2));txt=r.idx===0?'Schon der kleinste Querschnitt erfüllt alle Prüfungen.':(s=>s[0].toUpperCase()+s.slice(1))(w.join(' und '))+(w.length>1?' entscheiden.':' entscheidet.')}
+  $('ans').className='ans'+(err?' err':'');$('big').textContent=big;$('ah').textContent=head;$('at').textContent=txt;
+  // Bild
+  const mob=matchMedia('(max-width:600px)').matches,o=mob?0:1,R=Math.max(14,Math.min(43,($('lad').clientWidth-(mob?0:200))/12-6));
+  const info=[p.In?`nötig ${f(r.need)} A`:'–',r.A2===Infinity?'nicht erfüllbar':`nötig ${f(r.A2,2)} mm²`,dc?'bei Gleichstrom gesondert prüfen':Math.max(r.A3,r.A4)===Infinity?'nicht erfüllbar':p.In?`nötig ${f(Math.max(r.A3,r.A4),2)} mm²`:'–'];
+  const nm=['Strombelastbarkeit','Spannungsfall','Kurzschluss'];
+  let h=!err?`<div class="hl" style="grid-column:${r.idx+1+o}"></div>`:'';
+  h+='<div class="corner">Kupferleiter im wahren Größenverhältnis, mm²</div>';
+  Q.forEach((q,i)=>{const d=2*R*Math.sqrt(q/16);h+=`<div class="disc" style="grid-column:${i+1+o}"><i style="width:${d}px;height:${d}px"></i></div><div class="q${!err&&i===r.idx?' on':''}" style="grid-column:${i+1+o}">${a(q)}</div>`});
+  nm.forEach((t,i)=>{const row=mob?3+2*i:3+i,b=mob?row+1:row,s=ix[i];
+    h+=`<div class="rule" style="grid-row:${row}"></div><div class="lab" style="grid-row:${row}"><b>${t}</b><span>${info[i]}</span></div>`;
+    if(!(dc&&i===2)&&p.In)h+=`<div class="bar ${s<0?'bad':s===r.idx?'win':''}" style="grid-row:${b};grid-column:${1+o}/${(s<0?6:s+1)+1+o};position:relative"></div>`});
+  $('lad').innerHTML=h;
+  // Kennwerte
+  const du=ok?p.k*p.L*p.IB*p.cos/(56*A)/p.U*100:0,zs=ok?p.zv+2*p.L/(56*A):0;
+  const lu=ok?A*r.kap*r.dV/(p.k*p.IB*p.cos):0,lz=ok&&!dc?(r.zl-p.zv)*28*A:Infinity;
+  $('out').hidden=err;
+  if(!err)$('out').innerHTML=[['Spannungsfall kalt / warm',`${f(du,2)} / ${f(du*1.2,2)} %`],['Belastbar I<sub>Z</sub>′',`${f(r.tab[r.idx]*p.f)} A`],dc?['Verlust kalt',`${f(du/100*p.U*p.IB,1)} W`]:['Schleife Z<sub>S</sub>',`${f(zs,2)} Ω`],['Reicht bis',`${Math.floor(Math.min(lu,lz)+E)} m`]].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
+  // Gegenprobe
+  const g=calc({...p,warm:1,duv:Math.max(p.duv,.5)}),gq=g.idx<0?'mehr als 16':a(Q[g.idx]);
+  $('hint').hidden=!!(err||dc||(p.warm&&p.duv>=.5));
+  if(!err)$('hint').textContent=g.idx===r.idx?`Gegenprobe bestanden: Auch bei warmer Leitung und ${f(Math.max(p.duv,.5))} % Spannungsfall vor dem Verteiler reichen ${a(A)} mm².`:`Gegenprobe: Bei warmer Leitung und ${f(Math.max(p.duv,.5))} % Spannungsfall vor dem Verteiler sind ${gq} mm² nötig.`;
+  // Rechenweg
+  const root=p.sys==='3p'?'√3 · ':'',c=dc?'':' · cos φ',cv=dc||p.cos===1?'':' · '+a(p.cos),k=p.sys==='3p'?'√3':'2',S=i=>i<0?'über 16 mm²':a(Q[i])+' mm²';
+  const st=[['Betriebsstrom und Sicherung',mode==='P'?`I<sub>B</sub> = ${fr('P',`${root}U${c}`)}`:'I<sub>B</sub> ist vorgegeben',mode==='P'?`${fr(a(p.P*1000)+' W',`${root}${a(p.U)} V${cv}`)} = ${f(p.IB)} A`:`${f(p.IB)} A`,none?'–':fuse],
+   ['Strombelastbarkeit',`I<sub>Z,Tabelle</sub> ≥ ${fr('I<sub>N</sub>','f<sub>1</sub> · f<sub>2</sub>')}`,none?'–':`${fr(p.In+' A',`${f(F1[p.tmp],2)} · ${f(F2[p.hf],2)}`)} = ${f(r.need)} A${r.i1<0?'':`, Tabelle ${p.ver}: ${f(r.tab[r.i1])} A`}`,none?'–':S(r.i1)],
+   ['Spannungsfall',`A = ${fr(`${k} · L · I<sub>B</sub>${c}`,'κ · ΔU')}`,r.dV<=0?'ΔU = 0 V':`${fr(`${k} · ${a(p.L)} m · ${f(p.IB)} A${cv}`,`${f(r.kap,p.warm?1:0)} · ${f(r.dV,2)} V`)} = ${f(r.A2,2)} mm²`,S(r.i2)]];
+  if(!dc&&!none)st.push(['Kurzschluss und Abschaltung',`<span class="eq">A ≥ ${fr('2 · L','κ · (Z<sub>zul</sub> − Z<sub>vor</sub>)')}</span><span class="eq">A ≥ ${fr('I<sub>a</sub> · √t','k')}</span>`,`<span class="eq">${r.A3===Infinity?`Z<sub>zul</sub> = ${f(r.zl,2)} Ω ist nicht größer als Z<sub>vor</sub>`:`${fr(`2 · ${a(p.L)} m`,`56 · (${f(r.zl,2)} − ${f(p.zv,2)}) Ω`)} = ${f(r.A3,2)} mm²`}</span><span class="eq">${fr(`${r.Ia} A · √0,4 s`,'115')} = ${f(r.A4,2)} mm²</span>`,r.A3===Infinity?'nicht erfüllbar':S(r.i3)]);
+  $('way').innerHTML=st.map((s,i)=>`<tr class="${i&&ok&&ix[i-1]===r.idx?'win':''}">${s.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+  // Tabelle
+  $('izn').textContent=p.n===3?'drei':'zwei';
+  $('izh').innerHTML='<th>Verlegeart</th>'+Q.map(q=>`<th>${a(q)}<span class="hm"> mm²</span></th>`).join('');
+  $('izb').innerHTML=Object.keys(VN).map(v=>`<tr class="${v===p.ver?'on':''}"><td><b>${v}</b><span class="hm"> ${VN[v]}</span></td>${TAB[p.n][v].map((x,i)=>`<td class="${v===p.ver&&p.In?(i===r.i1?'hit':x<r.need-E?'no':''):''}">${a(x)}<span class="hm"> A</span></td>`).join('')}</tr>`).join('');
+  $('izt').textContent=none?'':`Gesucht ist in Zeile ${p.ver} der erste Wert ab ${f(r.need)} A. Blau markiert ist der Treffer, durchgestrichene Werte reichen nicht.`;
+}
+function load(n,hash){if(!PRE[n])return;preset=n;const o={...base,...PRE[n]};mode=o.mode;IDS.forEach(k=>{$(k).value=o[k]});update();if(hash)try{history.replaceState(null,'','#'+n)}catch(e){location.hash=n}}
+const changed=()=>{preset='';update()};
+IDS.forEach(k=>$(k).addEventListener('input',changed));
+document.querySelectorAll('input[type=number]').forEach(e=>e.addEventListener('change',()=>{e.value=num(e.id);update()}));
+$('LR').addEventListener('input',e=>{$('L').value=e.target.value;changed()});
+$('mode').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m||m===mode)return;const p=read();if(m==='I')$('I').value=clamp(Math.round(p.IB*10)/10,$('I'));else $('P').value=clamp(Math.round(p.IB*p.U*p.cos*(p.sys==='3p'?Math.sqrt(3):1))/1000,$('P'));mode=m;changed()});
+$('pre').addEventListener('click',e=>{if(e.target.dataset.p)load(e.target.dataset.p,true)});
+addEventListener('resize',update);
+const route=()=>load(PRE[location.hash.slice(1)]?location.hash.slice(1):'beispiel');
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

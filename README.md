@@ -4,10 +4,11 @@
 
 **Normgerechte Absicherung einer 1,5-mm²-Leitung (14 m): B13 oder B16?**
 
-Eine kurze Abhandlung mit Simulation für Elektrofachkräfte und alle, die es werden. Am Beispiel eines Steckdosenstromkreises mit 3 × 1,5 mm² wird Schritt für Schritt geprüft, welche Sicherung zulässig ist, und gezeigt, wie man den Leitungsquerschnitt selbst berechnet.
+Eine kurze Abhandlung mit Simulation und Querschnitt-Rechner für Elektrofachkräfte und alle, die es werden. Am Beispiel eines Steckdosenstromkreises mit 3 × 1,5 mm² wird Schritt für Schritt geprüft, welche Sicherung zulässig ist, und gezeigt, wie man den Leitungsquerschnitt selbst berechnet.
 
 - 📄 **Abhandlung:** [AbsichLeitung.pdf](AbsichLeitung.pdf) (7 Seiten)
 - ⚡ **Simulation:** [im Browser öffnen](https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR) oder [index.html](index.html) herunterladen und doppelklicken
+- 🧮 **Querschnitt-Rechner:** [im Browser öffnen](https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB) oder [querschnitt.html](querschnitt.html) herunterladen und doppelklicken
 
 [![Vorschau der Simulation](bilder/simulation.jpg)](https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR)
 
@@ -42,6 +43,16 @@ Sind Verbraucher und Leitungslänge bekannt, ergibt sich der Querschnitt aus dre
 
 Das Beispiel gilt für die kalte Leitung und die vollen 3 % Spannungsfall. Mit warmer Leitung und 0,5 % auf der Steigleitung sind 4 mm² nötig; die Gegenprobe steht in Abschnitt 5.
 
+### Querschnitt-Rechner
+
+[![Vorschau des Querschnitt-Rechners](bilder/querschnitt-rechner.png)](https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB)
+
+Der Rechner führt alle Schritte mit eigenen Werten aus. Er zeigt den nötigen Querschnitt, welche Prüfung entscheidet, den Rechenweg mit eingesetzten Zahlen und die Strombelastbarkeitstabelle mit markiertem Treffer.
+
+**Einstellbar:** Leistung oder Strom, Wechsel-, Dreh- oder Gleichstrom, cos φ, Leitungslänge, Sicherung (automatisch oder 6 bis 63 A, Typ B oder C), Verlegeart (A1, A2, B1, B2, C), Temperatur, Häufung, zulässiger Spannungsfall, kalte oder warme Leitung, Vorimpedanz. Der Rechner reicht bis 16 mm² Kupfer. Bei Gleichstrom prüft er nur Strombelastbarkeit und Spannungsfall.
+
+**Beispiele zum Direktaufruf:** [3,5 kW, 25 m](https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB#beispiel) · [Mit Reserve](https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB#reserve) · [Gebündelt in Dämmwand](https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB#gebuendelt) · [Drehstrom 11 kW](https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB#drehstrom)
+
 ## Simulation
 
 Die Simulation prüft drei Bedingungen gleichzeitig und zeigt das Urteil als Zulässig, Grenzfall oder Unzulässig:
@@ -56,7 +67,7 @@ Die Simulation prüft drei Bedingungen gleichzeitig und zeigt das Urteil als Zul
 
 **Beispiele zum Direktaufruf:** [B13, 14 m](https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#b13) · [B16, 14 m](https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#b16) · [B16 in Dämmwand](https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#daemmwand) · [Lehrbuch](https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#lehrbuch)
 
-Die Simulation ist eine einzelne HTML-Datei ohne Installation und ohne Bibliotheken. Nur die Schrift Barlow wird von Google Fonts geladen; ohne Internet erscheint eine Ersatzschrift.
+Simulation und Rechner sind je eine einzelne HTML-Datei ohne Installation und ohne Bibliotheken. Nur die Schrift Barlow wird von Google Fonts geladen; ohne Internet erscheint eine Ersatzschrift.
 
 ## Dateien
 
@@ -64,7 +75,8 @@ Die Simulation ist eine einzelne HTML-Datei ohne Installation und ohne Bibliothe
 |---|---|
 | `AbsichLeitung.pdf` | Abhandlung |
 | `index.html` | Simulation |
-| `bilder/` | Logo und Vorschaubild |
+| `querschnitt.html` | Querschnitt-Rechner |
+| `bilder/` | Logo und Vorschaubilder |
 | `quelle/abhandlung.html` | Quelltext der Abhandlung |
 | `quelle/build.js` | setzt die Formeln (KaTeX) und erzeugt die Druckfassung |
 
@@ -86,7 +98,7 @@ Danach `quelle/abhandlung_druck.html` in Chrome oder Edge öffnen und als PDF sp
 
 ## Hinweis
 
-Abhandlung und Simulation dienen zum Lernen und Überschlagen. Sie ersetzen weder den Normtext noch Fachplanung und Messung. Ausgabestände der Normen sind vor jeder Verwendung zu prüfen. Arbeiten an elektrischen Anlagen gehören in die Hand einer Elektrofachkraft.
+Abhandlung, Simulation und Rechner dienen zum Lernen und Überschlagen. Sie ersetzen weder den Normtext noch Fachplanung und Messung. Ausgabestände der Normen sind vor jeder Verwendung zu prüfen. Arbeiten an elektrischen Anlagen gehören in die Hand einer Elektrofachkraft.
 
 ## Lizenz
 

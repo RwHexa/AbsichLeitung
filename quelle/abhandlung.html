@@ -34,11 +34,13 @@ figcaption{font-size:9.5pt;margin-top:5pt}
 .cap{margin-bottom:2pt}
 table.num td,table.num th{padding-left:4pt;padding-right:4pt}table.num td.c,table.num th.c{white-space:nowrap}
 table.fm td{padding-top:8pt;padding-bottom:8pt}table.fm th{border-bottom-width:1px}
+.duo{display:grid;grid-template-columns:1fr 92mm;gap:14pt;align-items:center;break-inside:avoid;margin-bottom:4pt}.duo a:has(img){display:block}.duo img{display:block;width:100%;border:1px solid #9aa3aa;border-radius:4px}.duo p:last-child{margin:0}
+.sim{padding:5pt 10pt!important}.head{margin-bottom:11pt!important}
 </style></head><body>
 <div class="head"><h1>Normgerechte Absicherung einer 1,5-mm²-Leitung (14~m): B13 vs. B16</h1><img class="logo" src="logo.png" alt="Logo RwTec"></div>
 <p><b>Ausgangslage:</b> Ein Endstromkreis (230~V Wechselstrom) soll mit einer Kupferleitung <b>3~×~1,5~mm²</b> über eine einfache Leitungslänge von <b>14~m</b> errichtet werden. Zu prüfen ist, ob eine Absicherung mit <b>16~A (B16)</b> oder <b>13~A (B13)</b> nach den geltenden Regeln der Technik (DIN VDE 0298-4, DIN VDE 0100-410/-430/-520/-600 sowie DIN 18015-1) zulässig ist.</p>
 
-<p class="sim"><b>Simulation zum Nachrechnen:</b> <a href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR">claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR</a><br>Direkt zum Beispiel: <a class="n" href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#b13">B13 auf 14~m</a>, <a class="n" href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#b16">B16 auf 14~m</a>, <a class="n" href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#daemmwand">B16 in gedämmter Wand</a></p>
+<p class="sim"><b>Simulation zum Nachrechnen:</b> <a href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR">claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR</a><br>Direkt zum Beispiel: <a class="n" href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#b13">B13 auf 14~m</a>, <a class="n" href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#b16">B16 auf 14~m</a>, <a class="n" href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#daemmwand">B16 in gedämmter Wand</a><br><b>Querschnitt-Rechner:</b> <a href="https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB">claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB</a> (zu Abschnitt~5)</p>
 
 <h2>1. Kurzantwort</h2>
 <ul>
@@ -138,7 +140,9 @@ Da Leitungsschutzschalter der Charakteristik B oder C normativ einen großen Pr�
 <tr><td><b>B16</b>, 16~A, 14~m</td><td class="c">1,16~mm²</td><td class="c">1,67~mm²</td><td><span class="n">kalt 1,5~mm², sonst <b>2,5~mm²</b></span></td></tr>
 <tr><td><b>3,5~kW</b>, 15,2~A, 25~m</td><td class="c">1,97~mm²</td><td class="c">2,84~mm²</td><td><span class="n">kalt 2,5~mm², sonst <b>4~mm²</b></span></td></tr>
 </tbody></table>
-<p>Auch dieser Rechenweg führt für die 14-m-Leitung zum selben Ergebnis: 1,5~mm² passen zu B13, für B16 mit Reserve sind 2,5~mm² nötig.</p>
+<div class="duo"><div><p>Auch dieser Rechenweg führt für die 14-m-Leitung zum selben Ergebnis: 1,5~mm² passen zu B13, für B16 mit Reserve sind 2,5~mm² nötig.</p>
+<p><b>Selbst rechnen:</b> Der <a href="https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB">Querschnitt-Rechner</a> führt alle Schritte mit eigenen Werten aus. Direkt zum Beispiel: <a class="n" href="https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB#beispiel">3,5~kW auf 25~m</a>, <a class="n" href="https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB#reserve">mit Reserve</a>, <a class="n" href="https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB#gebuendelt">gebündelt in Dämmwand</a>, <a class="n" href="https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB#drehstrom">Drehstrom 11~kW</a>.</p></div>
+<a href="https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB"><img src="../bilder/querschnitt-rechner.png" alt="Vorschau des Querschnitt-Rechners mit dem Ergebnis 2,5 mm²"></a></div>
 
 <h2>6. Rechtliche Einordnung und „Bestandsschutz“</h2>
 <p>Maßgeblich für elektrische Anlagen ist <b>§~49 EnWG</b>, der die Einhaltung der allgemein anerkannten Regeln der Technik (Normenreihe DIN VDE 0100) vorschreibt. Rechtlich unterscheidet man drei Eingriffsarten:</p>
@@ -160,6 +164,6 @@ Da Leitungsschutzschalter der Charakteristik B oder C normativ einen großen Pr�
 <li class="key"><b>B13</b> erfüllt bei 1,5~mm² und 14~m alle normativen Anforderungen an Überlastschutz (auch in gedämmter Wand bei Einzelverlegung oder bei leichter Häufung unter Putz/im Rohr), Spannungsfall (1,88~%~kalt / 2,26~%~warm) und Kurzschlussschutz (<span class="n">\(Z_S\)~≤~2,36~Ω</span>) mit sicherer Reserve.</li>
 <li class="key">Sollen dauerhaft volle <b>16~A</b> ohne Einschränkungen bei Verlegeart, Häufung oder Leitungslänge zur Verfügung stehen, sollte der Querschnitt auf <b>3~×~2,5~mm²</b> erhöht werden.</li>
 </ul>
-<p class="key">Eigene Werte für Sicherung, Verlegeart, Häufung und Leitungslänge lassen sich in der <a href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR">Simulation zur Leitungsabsicherung</a> durchspielen.</p>
+<p class="key">Eigene Werte für Sicherung, Verlegeart, Häufung und Leitungslänge lassen sich in der <a href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR">Simulation zur Leitungsabsicherung</a> durchspielen, der <a href="https://claude.ai/artifact/MjPX9neQYWJ5a14me6JEuB">Querschnitt-Rechner</a> ermittelt die passende Leitung.</p>
 <figure><a href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR"><img src="../bilder/simulation.jpg" alt="Vorschau der Simulation: Wandbild mit Verteiler, Leitung und Steckdose"></a><figcaption>Vorschau der Simulation mit dem Beispiel B16 auf 14~m. Ein Klick auf das Bild öffnet sie: <a class="n" href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR">claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR</a></figcaption></figure>
 </body></html>
