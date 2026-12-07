@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Normgerechte Absicherung einer 1,5-mm²-Leitung (14 m): B13 vs. B16</title>
+<link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="node_modules/@fontsource/open-sans/400.css"><link rel="stylesheet" href="node_modules/@fontsource/open-sans/400-italic.css"><link rel="stylesheet" href="node_modules/@fontsource/open-sans/700.css"><link rel="stylesheet" href="node_modules/@fontsource/open-sans/700-italic.css">
+<style>
+@page{size:A4;margin:15mm 18mm 16mm}
+*{box-sizing:border-box}
+body{margin:0;font:10.3pt/1.55 "Open Sans","DejaVu Sans",sans-serif;color:#000;hyphens:manual}
+h1{font-weight:400;font-size:21pt;line-height:1.25;margin:0 0 14pt;padding-bottom:6pt;border-bottom:1px solid #000}
+h2{font-weight:400;font-size:16pt;line-height:1.25;margin:0 0 9pt;padding-top:12pt;border-top:1.6px solid #000;margin-top:14pt;break-after:avoid;text-wrap:balance}
+h3{font-weight:400;font-size:12.5pt;line-height:1.35;margin:13pt 0 7pt;break-after:avoid}
+p{margin:0 0 9pt;orphans:2;widows:2}
+ul,ol{margin:0 0 9pt;padding-left:30pt} ul ul{padding-left:20pt;margin:0} ol ul{padding-left:20pt;margin:2pt 0 6pt}
+li{orphans:2;widows:2} li>p{margin:0}
+.key{break-inside:avoid}
+.n{white-space:nowrap}
+.katex{font-size:1.08em}
+.f{margin:4pt 0 9pt;padding:0 0 0 4pt;break-inside:avoid} .f .katex{font-size:1.2em}
+li .f{margin:2pt 0 4pt;padding:0}
+.keep{break-after:avoid}
+table{border-collapse:collapse;width:100%;margin:2pt 0 11pt;line-height:1.45;break-inside:avoid}
+table{font-size:9.9pt}
+th{font-weight:700;text-align:left;vertical-align:middle;border-bottom:1.6px solid #000;padding:5pt 7pt}
+td{padding:6pt 7pt;vertical-align:middle;border-bottom:1px solid #000} tr:last-child td{border-bottom:0}
+sub{font-size:.72em;line-height:0}
+tr{break-inside:avoid} .c{text-align:center}
+a{color:#0b5cab;text-decoration:underline;text-underline-offset:2px}
+.sim{border:1px solid #0b5cab;border-radius:4px;padding:7pt 10pt;margin:0 0 4pt;break-inside:avoid}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14pt;border-bottom:1px solid #000;padding-bottom:7pt;margin-bottom:14pt}
+.head h1{border:0;margin:0;padding:0;text-wrap:balance}
+.logo{width:19mm;height:19mm;flex:none;clip-path:circle(48.6%)}
+figure{margin:10pt 0 0;break-inside:avoid}
+figure img{display:block;width:100%;border:1px solid #9aa3aa;border-radius:4px}
+figcaption{font-size:9.5pt;margin-top:5pt}
+</style></head><body>
+<div class="head"><h1>Normgerechte Absicherung einer 1,5-mm²-Leitung (14~m): B13 vs. B16</h1><img class="logo" src="logo.png" alt="Logo RwTec"></div>
+<p><b>Ausgangslage:</b> Ein Endstromkreis (230~V Wechselstrom) soll mit einer Kupferleitung <b>3~×~1,5~mm²</b> über eine einfache Leitungslänge von <b>14~m</b> errichtet werden. Zu prüfen ist, ob eine Absicherung mit <b>16~A (B16)</b> oder <b>13~A (B13)</b> nach den geltenden Regeln der Technik (DIN VDE 0298-4, DIN VDE 0100-410/-430/-520/-600 sowie DIN 18015-1) zulässig ist.</p>
+
+<p class="sim"><b>Simulation zum Nachrechnen:</b> <a href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR">claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR</a><br>Direkt zum Beispiel: <a class="n" href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#b13">B13 auf 14~m</a>, <a class="n" href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#b16">B16 auf 14~m</a>, <a class="n" href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR#daemmwand">B16 in gedämmter Wand</a></p>
+
+<h2>1. Kurzantwort</h2>
+<ul>
+<li><b>Mit B16 (16~A)</b> bewegt man sich bei 1,5~mm² und 14~m Länge sehr eng an den Normgrenzen. In wärmegedämmten Wänden (Verlegeart A1/A2 bei 30~°C) sowie bei Häufung mehrerer Leitungen (bereits ab 2~Leitungen) sind <b>16~A unzulässig</b>. Zudem ist der Spannungsfall bei 14~m bereits grenzwertig.</li>
+<li><b>Mit B13 (13~A)</b> sind typische Verlegebedingungen (inklusive Einzelverlegung in gedämmten Wänden sowie leichter Häufung unter Putz/im Rohr) sicher abgedeckt; auch beim Spannungsfall bleibt ausreichend Reserve. <b>B13 ist daher für neue 1,5-mm²-Steckdosenstromkreise der praxisgerechte Standard.</b> Wer volle 16~A mit Reserven wünscht, verlegt heute direkt 3~×~2,5~mm².</li>
+</ul>
+
+<h2>2. Prüfung des Überlastschutzes (DIN VDE 0100-430 und DIN VDE 0298-4)</h2>
+<p>Damit sich eine Leitung bei Dauerbetrieb oder Überlast nicht unzulässig erwärmt (max. 70~°C Leitertemperatur bei PVC-isolierten Leitungen wie NYM), müssen nach DIN VDE 0100-430 zwei Bedingungen gleichzeitig erfüllt sein:</p>
+<ol>
+<li class="key"><b>Strombelastbarkeit:</b><div class="f">\(I_B \le I_n \le I_z\)</div>
+<ul><li>\(I_B\): Betriebsstrom des Stromkreises</li><li>\(I_n\): Bemessungsstrom des Leitungsschutzschalters (13~A bzw. 16~A)</li><li>\(I_z\): zulässige Dauerstrombelastbarkeit der Leitung (abhängig von Verlegeart, Umgebungstemperatur und Häufung)</li></ul></li>
+<li class="key"><b>Großer Prüfstrom (sichere thermische Auslösung):</b><div class="f">\(I_2 \le 1{,}45 \cdot I_z\)</div>
+Da Leitungsschutzschalter der Charakteristik B oder C normativ einen großen Prüfstrom von \(I_2 = 1{,}45 \cdot I_n\) aufweisen, ist diese zweite Bedingung automatisch erfüllt, sobald \(I_n \le I_z\) eingehalten wird.</li>
+</ol>
+<h3>Vergleich der Verlegearten (1,5~mm² Cu, 2~belastete Adern, 30~°C Umgebungstemperatur)</h3>
+<table><colgroup><col style="width:13%"><col style="width:33%"><col style="width:20%"><col style="width:19%"><col style="width:15%"></colgroup>
+<thead><tr><th>Verlegeart</th><th>Beschreibung</th><th class="c">\(\boldsymbol{I_z}\)<br>(Einzelverlegung)</th><th class="c">B16<br>(16~A)</th><th class="c">B13<br>(13~A)</th></tr></thead><tbody>
+<tr><td><b>A1/A2</b></td><td>Im Elektroinstallationsrohr oder direkt in wärmegedämmter Wand (z.~B. Trockenbau mit Mineralwolle)</td><td class="c"><b>15,5~A</b></td><td class="c"><b>Unzulässig</b><br>(16~&gt;~15,5)</td><td class="c"><b>Zulässig</b><br>(13~≤~15,5)</td></tr>
+<tr><td><b>B2</b></td><td>Im Elektroinstallationsrohr auf oder in Massivwand/Mauerwerk</td><td class="c"><b>16,5~A</b></td><td class="c"><b class="n">Knapp zulässig</b><br><span class="n">(0,5~A Reserve)</span></td><td class="c"><b>Zulässig</b><br>(13~≤~16,5)</td></tr>
+<tr><td><b>C</b></td><td>Direkt auf oder unter Putz im Mauerwerk</td><td class="c"><b>19,5~A</b></td><td class="c"><b>Zulässig</b><br>(16~≤~19,5)</td><td class="c"><b>Zulässig</b><br>(13~≤~19,5)</td></tr>
+</tbody></table>
+<p><i>Hinweis zu 25~°C (Anhang~A der DIN VDE 0298-4):</i> In Wohngebäuden darf bei nachweislich dauerhaft maximal 25~°C Umgebungstemperatur mit erhöhten Werten gerechnet werden (A2:~16,5~A, B2:~17,5~A, C:~21,0~A). Da 25~°C in gedämmten Dachgeschossen, an besonnten Außenwänden oder nahe Heizungsrohren leicht überschritten werden, planen Fachbetriebe konservativ mit 30~°C.</p>
+<h3>Einfluss von Häufung und erhöhter Temperatur</h3>
+<p>Liegen mehrere belastete Leitungen direkt gebündelt oder nebeneinander (z.~B. im Mauerschlitz, im Installationskanal oder im selben Dämmraum), muss \(I_z\) nach DIN VDE 0298-4 abgemindert werden (bei 2~Stromkreisen Faktor <b>0,80</b>, bei 3~Stromkreisen Faktor <b>0,70</b>):</p>
+<ul>
+<li class="key"><b>Verlegeart C (unter Putz, 30~°C):</b><ul>
+<li>2~Leitungen: <span class="n">19,5~A · 0,80 = <b>15,6~A</b></span> → <b>B16 unzulässig</b>, B13 zulässig.</li>
+<li>3~Leitungen: <span class="n">19,5~A · 0,70 = <b>13,65~A</b></span> → <b>B16 unzulässig</b>, B13 noch zulässig.</li>
+<li><i>(Selbst bei 25~°C ist bei 3~Leitungen mit <span class="n">21,0~A · 0,70 = 14,7~A</span> für B16 Schluss.)</i></li></ul></li>
+<li class="key"><b>Verlegeart B2 (Leerrohr, 30~°C):</b><ul>
+<li>2~Leitungen: <span class="n">16,5~A · 0,80 = <b>13,2~A</b></span> → <b>B16 unzulässig</b>, B13 gerade noch zulässig.</li></ul></li>
+<li class="key"><b>Verlegeart A1/A2 (wärmegedämmte Wand, 30~°C):</b><ul>
+<li>2~Leitungen im selben Dämmraum: <span class="n">15,5~A · 0,80 = <b>12,4~A</b></span> → <b>sowohl B16 als auch B13 unzulässig!</b></li></ul></li>
+<li class="key"><b>Umgebungstemperatur &gt;~30~°C:</b> Durchläuft die Leitung warme Technikräume, abgehängte Decken mit Netzteilen/Leuchten oder die Nähe von Heizungsrohren, sinkt \(I_z\) durch den Temperaturfaktor weiter ab.</li>
+</ul>
+<h3>Sonderfälle (Drehstrom und Herd)</h3>
+<ul>
+<li class="key"><b>Dreiphasige Leitungen (5~×~1,5~mm², 3~belastete Adern):</b> In wärmegedämmten Wänden (A1/A2) beträgt \(I_z\) bei 30~°C nur 13,5~A (A1) bzw. 13,0~A (A2)~– auch bei 25~°C lediglich 14,5~A bzw. 14,0~A. Eine 16-A-Absicherung ist dort unzulässig.</li>
+<li class="key"><b>Herdanschluss:</b> Nach <b>DIN 18015-1</b> muss der Anschluss für Elektroherde/Kochmulden dreiphasig (3L, N, PE) sowie für eine Strombelastbarkeit und Absicherung von mindestens <b>20~A</b> ausgelegt sein (in der Praxis daher mind. 5~×~2,5~mm²).</li>
+</ul>
+
+<h2 style="break-before:page;border-top:0;margin-top:0;padding-top:0">3. Prüfung des Spannungsfalls bei 14~m Leitungslänge</h2>
+<p>Nach <b>DIN 18015-1</b> soll der Spannungsfall im Wohnungsbau vom Zähler bis zum Verbrauchsmittel insgesamt maximal <b>3~%</b> betragen (nach DIN VDE 0100-520 maximal 4~% ab Hausanschlusskasten, wovon bis zu 0,5~% auf die Strecke HAK–Zähler nach §~13 Abs.~4 NAV entfallen können).</p>
+<p class="keep">Berechnung für \(L\)~=~14~m, \(A\)~=~1,5~mm² Cu (<span class="n">\(\kappa\)<sub>20~°C</sub>~=~56~m/(Ω·mm²)</span>, \(U\)~=~230~V, <span class="n">\(\cos\varphi = 1\)</span>):</p>
+<div class="f keep">\(\displaystyle \Delta U = \frac{2 \cdot L \cdot I}{\kappa \cdot A}\)</div>
+<table><colgroup><col style="width:15%"><col style="width:17%"><col style="width:25%"><col></colgroup>
+<thead><tr><th>Absicherung</th><th class="c">\(\boldsymbol{\Delta U}\) kalt<br>(20~°C)</th><th class="c">\(\boldsymbol{\Delta U}\) warm<br>(ca.~70~°C, Faktor~1,2)</th><th>Bewertung bzgl. <span class="n">3-%-Grenze</span> (inkl.~Steigleitung)</th></tr></thead><tbody>
+<tr><td><b>16~A</b></td><td class="c">5,33~V<br>(<b>2,32~%</b>)</td><td class="c">6,40~V<br>(<b>2,78~%</b>)</td><td><b>Sehr knapp</b> (bei typischen 0,5–0,8~% auf der Steigleitung zum Wohnungsverteiler werden 3~% überschritten)</td></tr>
+<tr><td><b>13~A</b></td><td class="c">4,33~V<br>(<b>1,88~%</b>)</td><td class="c">5,20~V<br>(<b>2,26~%</b>)</td><td><b>Gute Reserve</b> für die Steigleitung <span class="n">(Zähler → Wohnungsverteiler)</span></td></tr>
+</tbody></table>
+
+<h2>4. Kurzschlussauslösung und Abschaltbedingung (DIN VDE 0100-410 und 0100-600)</h2>
+<p>Im TN-System muss die Überstrom-Schutzeinrichtung bei einem Fehler oder Kurzschluss in Endstromkreisen (≤~63~A) innerhalb von maximal <b>0,4~s</b> automatisch abschalten. Für die Prüfung der gemessenen Schleifenimpedanz \(Z_S\) wird in der Praxis die <b>2/3-Methode</b> nach DIN VDE 0100-600 angewendet, welche die Leitererwärmung im Fehlerfall sowie Messgerätetoleranzen bereits pauschal abdeckt:</p>
+<div class="f keep">\(\displaystyle Z_{S,\mathrm{zul}} \le \frac{2}{3} \cdot \frac{U_0}{I_a}\)</div>
+<table>
+<thead><tr><th>LS-Schalter</th><th class="c">Auslösefaktor</th><th class="c">Erforderlicher Auslösestrom&nbsp;\(\boldsymbol{I_a}\)</th><th class="c">Max.&nbsp;\(\boldsymbol{Z_S}\)<br>(theoretisch)</th><th class="c">Max. Messwert&nbsp;\(\boldsymbol{Z_S}\)<br><span class="n">(2/3-Methode)</span></th><th class="c">Min. Kurzschluss&shy;strom<br>(Messwert)</th></tr></thead><tbody>
+<tr><td><b>B13</b></td><td class="c">\(5 \cdot I_n\)</td><td class="c">65~A</td><td class="c">3,54~Ω</td><td class="c"><b>≤~2,36~Ω</b></td><td class="c">≥~98~A</td></tr>
+<tr><td><b>B16</b></td><td class="c">\(5 \cdot I_n\)</td><td class="c">80~A</td><td class="c">2,88~Ω</td><td class="c"><b>≤~1,92~Ω</b></td><td class="c">≥~120~A</td></tr>
+<tr><td><b>C13</b> <i>(Hinweis)</i></td><td class="c">\(10 \cdot I_n\)</td><td class="c">130~A</td><td class="c">1,77~Ω</td><td class="c"><b>≤~1,18~Ω</b></td><td class="c">≥~195~A</td></tr>
+</tbody></table>
+<p class="keep"><b>Anteil der 14-m-Leitung:</b><br>Der ohmsche Widerstand von 14~m Hin- und Rückleiter (1,5~mm² Cu) beträgt bei 20~°C lediglich:</p>
+<div class="f keep">\(\displaystyle R_{\mathrm{Leitung}} = \frac{2 \cdot 14\,\mathrm{m}}{56 \cdot 1{,}5\,\mathrm{mm}^2} = \mathbf{0{,}33\,\Omega}\)</div>
+<p><i>(bei voller Erwärmung ca.~0,40~Ω).</i><br>Bei üblichen Vorimpedanzen am Wohnungsverteiler (0,3 bis 0,8~Ω) liegt der Messwert an der Steckdose meist zwischen <b>0,6 und 1,2~Ω</b>~– damit werden die Grenzwerte sowohl für B13 als auch für B16 im modernen Wohnungsbau in der Regel deutlich unterschritten. In Altbauten mit langer, dünner Hauszuleitung bietet B13 jedoch spürbar mehr Reserve als B16.</p>
+<p class="key"><b>Wichtige Ergänzung zum Personenschutz (FI/RCD):</b><br>Für Steckdosenstromkreise bis 32~A ist nach DIN VDE 0100-410 zusätzlich ein <b>Fehlerstrom-Schutzschalter (RCD ≤~30~mA)</b> vorgeschrieben. Dieser übernimmt den Zusatzschutz bei Erdschlüssen (Fehler gegen PE/Erde), schützt jedoch <b>nicht</b> vor einem Kurzschluss zwischen Außenleiter und Neutralleiter (L–N) oder vor Überlast~– hierfür bleiben die korrekte Dimensionierung und Schleifenimpedanz des LS-Schalters zwingend erforderlich.</p>
+
+<h2>5. Rechtliche Einordnung und „Bestandsschutz“</h2>
+<p>Maßgeblich für elektrische Anlagen ist <b>§~49 EnWG</b>, der die Einhaltung der allgemein anerkannten Regeln der Technik (Normenreihe DIN VDE 0100) vorschreibt. Rechtlich unterscheidet man drei Eingriffsarten:</p>
+<table><colgroup><col style="width:18%"><col style="width:35%"><col></colgroup>
+<thead><tr><th>Eingriffsart</th><th>Technische Umsetzung</th><th>Normenpflicht und Rechtsfolge</th></tr></thead><tbody>
+<tr><td><b>Instandhaltung/<wbr>Reparatur</b></td><td>1:1-Austausch defekter Betriebsmittel (z.~B. Steckdose, Schalter) ohne Leistungs- oder Funktionsänderung</td><td>Keine Anpassungspflicht an aktuelle Normen, sofern keine akute Gefahr besteht.</td></tr>
+<tr><td><b>Erweiterung/<wbr>Änderung</b></td><td>Abzweigen einer neuen Leitung von einer vorhandenen Dose/einem bestehenden Stromkreis (z.~B. zusätzliche Steckdose)</td><td>Der <b>neu hinzugefügte Teil</b> muss aktuellen Normen entsprechen (inkl. 30-mA-RCD-Schutz). Eine Erweiterung an Stromkreisen mit klassischer Nullung (zweiadrig/TN-C) ist unzulässig, da dort kein 30-mA-RCD nachrüstbar ist.</td></tr>
+<tr><td><b>Neuer Stromkreis</b></td><td>Eigene, durchgehende Leitung ab Verteiler mit eigener Schutzeinrichtung (LS-Schalter, RCD)</td><td>Der <b>gesamte neue Stromkreis</b> inkl. Einspeisung im Verteiler muss vollständig aktuellen VDE-Normen entsprechen (inkl. Erstprüfung und Prüfprotokoll nach DIN VDE 0100-600).</td></tr>
+</tbody></table>
+<p class="keep"><b>Kernpunkte für die Praxis:</b></p>
+<ul>
+<li class="key"><b>Kein starrer Bestandsschutz:</b> Der Begriff stammt aus dem Baurecht. Anlagen müssen zwar nicht allein wegen neuer Normen umgebaut werden, solange sie zum Errichtungszeitpunkt vorschriftsmäßig waren und sicher sind. Bei groben Mängeln oder nach Ablauf der technischen Lebensdauer geht die Gefahrenabwehr (Eigentümer-/Vermieterhaftung) jedoch vor.</li>
+<li class="key"><b>Ausstrahlung auf den Verteiler:</b> Beim Auflegen eines neuen Stromkreises auf einen bestehenden Verteilerkasten muss die Anschlussstelle normgerecht und sicher erweitert werden können (ausreichend Platz, saubere Trennung von N und PE). Bei veralteten Verteilungen ohne Platz- oder PE/N-Trennungsreserve wird oft eine Erneuerung der Unterverteilung nötig.</li>
+</ul>
+
+<h2>6. Gesamtfazit für das Beispiel (1,5~mm², 14~m)</h2>
+<ul>
+<li class="key"><b>B16</b> ist bei 1,5~mm² auf 14~m nur unter idealen Bedingungen normgerecht (Einzelverlegung unter/auf Putz oder im Rohr an Massivwand ohne Wärmedämmung, keine Häufung, max.~30~°C, geringer Spannungsfall auf der Zuleitung zum Verteiler).</li>
+<li class="key"><b>B13</b> erfüllt bei 1,5~mm² und 14~m alle normativen Anforderungen an Überlastschutz (auch in gedämmter Wand bei Einzelverlegung oder bei leichter Häufung unter Putz/im Rohr), Spannungsfall (1,88~%~kalt / 2,26~%~warm) und Kurzschlussschutz (<span class="n">\(Z_S\)~≤~2,36~Ω</span>) mit sicherer Reserve.</li>
+<li class="key">Sollen dauerhaft volle <b>16~A</b> ohne Einschränkungen bei Verlegeart, Häufung oder Leitungslänge zur Verfügung stehen, sollte der Querschnitt auf <b>3~×~2,5~mm²</b> erhöht werden.</li>
+</ul>
+<p class="key">Eigene Werte für Sicherung, Verlegeart, Häufung und Leitungslänge lassen sich in der <a href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR">Simulation zur Leitungsabsicherung</a> durchspielen.</p>
+<figure><a href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR"><img src="../bilder/simulation.jpg" alt="Vorschau der Simulation: Wandbild mit Verteiler, Leitung und Steckdose"></a><figcaption>Vorschau der Simulation mit dem Beispiel B16 auf 14~m. Ein Klick auf das Bild öffnet sie: <a class="n" href="https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR">claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR</a></figcaption></figure>
+</body></html>
