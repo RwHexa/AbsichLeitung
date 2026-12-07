@@ -31,6 +31,9 @@ a{color:#0b5cab;text-decoration:underline;text-underline-offset:2px}
 figure{margin:10pt 0 0;break-inside:avoid}
 figure img{display:block;width:100%;border:1px solid #9aa3aa;border-radius:4px}
 figcaption{font-size:9.5pt;margin-top:5pt}
+.cap{margin-bottom:2pt}
+table.num td,table.num th{padding-left:4pt;padding-right:4pt}table.num td.c,table.num th.c{white-space:nowrap}
+table.fm td{padding-top:8pt;padding-bottom:8pt}table.fm th{border-bottom-width:1px}
 </style></head><body>
 <div class="head"><h1>Normgerechte Absicherung einer 1,5-mm²-Leitung (14~m): B13 vs. B16</h1><img class="logo" src="logo.png" alt="Logo RwTec"></div>
 <p><b>Ausgangslage:</b> Ein Endstromkreis (230~V Wechselstrom) soll mit einer Kupferleitung <b>3~×~1,5~mm²</b> über eine einfache Leitungslänge von <b>14~m</b> errichtet werden. Zu prüfen ist, ob eine Absicherung mit <b>16~A (B16)</b> oder <b>13~A (B13)</b> nach den geltenden Regeln der Technik (DIN VDE 0298-4, DIN VDE 0100-410/-430/-520/-600 sowie DIN 18015-1) zulässig ist.</p>
@@ -47,7 +50,7 @@ figcaption{font-size:9.5pt;margin-top:5pt}
 <p>Damit sich eine Leitung bei Dauerbetrieb oder Überlast nicht unzulässig erwärmt (max. 70~°C Leitertemperatur bei PVC-isolierten Leitungen wie NYM), müssen nach DIN VDE 0100-430 zwei Bedingungen gleichzeitig erfüllt sein:</p>
 <ol>
 <li class="key"><b>Strombelastbarkeit:</b><div class="f">\(I_B \le I_n \le I_z\)</div>
-<ul><li>\(I_B\): Betriebsstrom des Stromkreises</li><li>\(I_n\): Bemessungsstrom des Leitungsschutzschalters (13~A bzw. 16~A)</li><li>\(I_z\): zulässige Dauerstrombelastbarkeit der Leitung (abhängig von Verlegeart, Umgebungstemperatur und Häufung)</li></ul></li>
+<ul><li>\(I_B\): Betriebsstrom des Stromkreises. Aus der Leistung \(P\) berechnet man ihn bei Wechselstrom mit <span class="n">\(I_B = P / (U \cdot \cos\varphi)\)</span>, bei Drehstrom mit <span class="n">\(I_B = P / (\sqrt{3} \cdot U \cdot \cos\varphi)\)</span>.</li><li>\(I_n\): Bemessungsstrom des Leitungsschutzschalters (13~A bzw. 16~A)</li><li>\(I_z\): zulässige Dauerstrombelastbarkeit der Leitung (abhängig von Verlegeart, Umgebungstemperatur und Häufung sowie von Leitermaterial und Isolierung)</li></ul></li>
 <li class="key"><b>Großer Prüfstrom (sichere thermische Auslösung):</b><div class="f">\(I_2 \le 1{,}45 \cdot I_z\)</div>
 Da Leitungsschutzschalter der Charakteristik B oder C normativ einen großen Prüfstrom von \(I_2 = 1{,}45 \cdot I_n\) aufweisen, ist diese zweite Bedingung automatisch erfüllt, sobald \(I_n \le I_z\) eingehalten wird.</li>
 </ol>
@@ -77,8 +80,14 @@ Da Leitungsschutzschalter der Charakteristik B oder C normativ einen großen Pr�
 <li class="key"><b>Dreiphasige Leitungen (5~×~1,5~mm², 3~belastete Adern):</b> In wärmegedämmten Wänden (A1/A2) beträgt \(I_z\) bei 30~°C nur 13,5~A (A1) bzw. 13,0~A (A2)~– auch bei 25~°C lediglich 14,5~A bzw. 14,0~A. Eine 16-A-Absicherung ist dort unzulässig.</li>
 <li class="key"><b>Herdanschluss:</b> Nach <b>DIN 18015-1</b> muss der Anschluss für Elektroherde/Kochmulden dreiphasig (3L, N, PE) sowie für eine Strombelastbarkeit und Absicherung von mindestens <b>20~A</b> ausgelegt sein (in der Praxis daher mind. 5~×~2,5~mm²).</li>
 </ul>
+<h3>Querschnitt nach Strombelastbarkeit</h3>
+<p class="keep">Dieselben Werte liefern auch den Querschnitt, wenn die Sicherung schon feststeht. Man teilt ihren Bemessungsstrom durch die Faktoren für Temperatur \(f_1\) und Häufung \(f_2\) und wählt den kleinsten Querschnitt, dessen Tabellenwert mindestens so groß ist:</p>
+<div class="f keep">\(\displaystyle I_{z,\mathrm{Tabelle}} \ge \frac{I_n}{f_1 \cdot f_2}\)</div>
+<p class="cap keep">Strombelastbarkeit \(I_z\) nach DIN VDE 0298-4 (Cu, PVC-isoliert, 2~belastete Adern, 30~°C, Einzelverlegung)</p>
+<table class="num"><thead><tr><th>Verlegeart</th><th class="c">1,5~mm²</th><th class="c">2,5~mm²</th><th class="c">4~mm²</th><th class="c">6~mm²</th><th class="c">10~mm²</th><th class="c">16~mm²</th></tr></thead><tbody><tr><td><b>A2</b> Rohr in gedämmter Wand</td><td class="c">15,5~A</td><td class="c">18,5~A</td><td class="c">25~A</td><td class="c">32~A</td><td class="c">43~A</td><td class="c">57~A</td></tr><tr><td><b>B2</b> Rohr auf/in Mauerwerk</td><td class="c">16,5~A</td><td class="c">23~A</td><td class="c">30~A</td><td class="c">38~A</td><td class="c">52~A</td><td class="c">69~A</td></tr><tr><td><b>C</b> direkt auf/unter Putz</td><td class="c">19,5~A</td><td class="c">27~A</td><td class="c">36~A</td><td class="c">46~A</td><td class="c">63~A</td><td class="c">85~A</td></tr></tbody></table>
+<p><b>Beispiel:</b> Eine Leitung mit B16 liegt bei 30~°C mit zwei weiteren gebündelt. Nötig sind <span class="n">16~A / (1,00 · 0,70) = <b>22,9~A</b></span>. Das ergibt bei Verlegeart C und B2 <b>2,5~mm²</b> (27~A bzw. 23~A), in gedämmter Wand (A2) <b>4~mm²</b> (25~A).</p>
 
-<h2 style="break-before:page;border-top:0;margin-top:0;padding-top:0">3. Prüfung des Spannungsfalls bei 14~m Leitungslänge</h2>
+<h2>3. Prüfung des Spannungsfalls bei 14~m Leitungslänge</h2>
 <p>Nach <b>DIN 18015-1</b> soll der Spannungsfall im Wohnungsbau vom Zähler bis zum Verbrauchsmittel insgesamt maximal <b>3~%</b> betragen (nach DIN VDE 0100-520 maximal 4~% ab Hausanschlusskasten, wovon bis zu 0,5~% auf die Strecke HAK–Zähler nach §~13 Abs.~4 NAV entfallen können).</p>
 <p class="keep">Berechnung für \(L\)~=~14~m, \(A\)~=~1,5~mm² Cu (<span class="n">\(\kappa\)<sub>20~°C</sub>~=~56~m/(Ω·mm²)</span>, \(U\)~=~230~V, <span class="n">\(\cos\varphi = 1\)</span>):</p>
 <div class="f keep">\(\displaystyle \Delta U = \frac{2 \cdot L \cdot I}{\kappa \cdot A}\)</div>
@@ -87,6 +96,11 @@ Da Leitungsschutzschalter der Charakteristik B oder C normativ einen großen Pr�
 <tr><td><b>16~A</b></td><td class="c">5,33~V<br>(<b>2,32~%</b>)</td><td class="c">6,40~V<br>(<b>2,78~%</b>)</td><td><b>Sehr knapp</b> (bei typischen 0,5–0,8~% auf der Steigleitung zum Wohnungsverteiler werden 3~% überschritten)</td></tr>
 <tr><td><b>13~A</b></td><td class="c">4,33~V<br>(<b>1,88~%</b>)</td><td class="c">5,20~V<br>(<b>2,26~%</b>)</td><td><b>Gute Reserve</b> für die Steigleitung <span class="n">(Zähler → Wohnungsverteiler)</span></td></tr>
 </tbody></table>
+<h3>Querschnitt nach Spannungsfall</h3>
+<p class="keep">Nach \(A\) umgestellt ergibt die Formel den Mindestquerschnitt für eine Leitungslänge \(L\) (einfache Länge in m). \(\Delta U\) ist der zulässige Spannungsfall in Volt, also 3~% von 230~V = 6,9~V oder 3~% von 400~V = 12~V:</p>
+<table class="fm"><thead><tr><th class="c">Wechselstrom</th><th class="c">Drehstrom</th><th class="c">Gleichstrom</th></tr></thead><tbody><tr>
+<td class="c">\(\displaystyle A = \frac{2 \cdot L \cdot I \cdot \cos\varphi}{\kappa \cdot \Delta U}\)</td><td class="c">\(\displaystyle A = \frac{\sqrt{3} \cdot L \cdot I \cdot \cos\varphi}{\kappa \cdot \Delta U}\)</td><td class="c">\(\displaystyle A = \frac{2 \cdot L \cdot I}{\kappa \cdot \Delta U}\)</td></tr></tbody></table>
+<p>Die Leitfähigkeit \(\kappa\) beträgt bei 20~°C für Kupfer 56 und für Aluminium 36~m/(Ω·mm²). Für die betriebswarme Kupferleitung (ca.~70~°C) rechnet man mit rund 47, das entspricht dem Faktor~1,2 aus der Tabelle oben.</p>
 
 <h2>4. Kurzschlussauslösung und Abschaltbedingung (DIN VDE 0100-410 und 0100-600)</h2>
 <p>Im TN-System muss die Überstrom-Schutzeinrichtung bei einem Fehler oder Kurzschluss in Endstromkreisen (≤~63~A) innerhalb von maximal <b>0,4~s</b> automatisch abschalten. Für die Prüfung der gemessenen Schleifenimpedanz \(Z_S\) wird in der Praxis die <b>2/3-Methode</b> nach DIN VDE 0100-600 angewendet, welche die Leitererwärmung im Fehlerfall sowie Messgerätetoleranzen bereits pauschal abdeckt:</p>
@@ -100,9 +114,33 @@ Da Leitungsschutzschalter der Charakteristik B oder C normativ einen großen Pr�
 <p class="keep"><b>Anteil der 14-m-Leitung:</b><br>Der ohmsche Widerstand von 14~m Hin- und Rückleiter (1,5~mm² Cu) beträgt bei 20~°C lediglich:</p>
 <div class="f keep">\(\displaystyle R_{\mathrm{Leitung}} = \frac{2 \cdot 14\,\mathrm{m}}{56 \cdot 1{,}5\,\mathrm{mm}^2} = \mathbf{0{,}33\,\Omega}\)</div>
 <p><i>(bei voller Erwärmung ca.~0,40~Ω).</i><br>Bei üblichen Vorimpedanzen am Wohnungsverteiler (0,3 bis 0,8~Ω) liegt der Messwert an der Steckdose meist zwischen <b>0,6 und 1,2~Ω</b>~– damit werden die Grenzwerte sowohl für B13 als auch für B16 im modernen Wohnungsbau in der Regel deutlich unterschritten. In Altbauten mit langer, dünner Hauszuleitung bietet B13 jedoch spürbar mehr Reserve als B16.</p>
+<p class="keep"><b>Kurzschlussfestigkeit der Leitung:</b><br>Bis die Schutzeinrichtung abschaltet, darf der Kurzschlussstrom \(I_k\) die Leitung nicht zu stark erhitzen. Daraus folgt ein weiterer Mindestquerschnitt (\(t\): Abschaltzeit in s, <span class="n">\(k\)~=~115~A·√s/mm²</span> für PVC-isolierte Kupferleitungen):</p>
+<div class="f keep">\(\displaystyle A \ge \frac{I_k \cdot \sqrt{t}}{k}\)</div>
+<p>Löst ein B16 bei 80~A innerhalb von 0,4~s aus, genügen <span class="n">80~A · √0,4~s / 115 = <b>0,44~mm²</b></span>; 1,5~mm² sind also unkritisch. Die Formel gilt für Abschaltzeiten von 0,1 bis 5~s. Bei hohen Kurzschlussströmen nahe am Verteiler schaltet der LS-Schalter schneller ab. Dann muss seine Durchlassenergie \(I^2 t\) (Herstellerangabe) kleiner als \(k^2 \cdot A^2\) sein.</p>
 <p class="key"><b>Wichtige Ergänzung zum Personenschutz (FI/RCD):</b><br>Für Steckdosenstromkreise bis 32~A ist nach DIN VDE 0100-410 zusätzlich ein <b>Fehlerstrom-Schutzschalter (RCD ≤~30~mA)</b> vorgeschrieben. Dieser übernimmt den Zusatzschutz bei Erdschlüssen (Fehler gegen PE/Erde), schützt jedoch <b>nicht</b> vor einem Kurzschluss zwischen Außenleiter und Neutralleiter (L–N) oder vor Überlast~– hierfür bleiben die korrekte Dimensionierung und Schleifenimpedanz des LS-Schalters zwingend erforderlich.</p>
 
-<h2>5. Rechtliche Einordnung und „Bestandsschutz“</h2>
+<h2>5. Querschnitt berechnen: Schritt für Schritt</h2>
+<p>Bisher stand der Querschnitt fest und die passende Sicherung war gesucht. Beim Planen ist es umgekehrt: Verbraucher und Leitungslänge sind bekannt, gesucht ist der Querschnitt. Er ergibt sich aus den drei Prüfungen der Abschnitte 2 bis 4. <b>Der größte der drei Werte gilt, aufgerundet auf den nächsten Normquerschnitt</b> (1,5 / 2,5 / 4 / 6 / 10 / 16~mm²).</p>
+<p class="keep"><b>Beispiel:</b> Verbraucher mit 3,5~kW an 230~V, <span class="n">\(\cos\varphi = 1\)</span>, 25~m Kupferleitung, Verlegeart C (Einzelverlegung, 30~°C), Vorimpedanz am Verteiler 0,5~Ω.</p>
+<table><colgroup><col style="width:33%"><col><col style="width:16%"></colgroup>
+<thead><tr><th>Schritt</th><th>Rechnung</th><th class="c">Ergebnis</th></tr></thead><tbody>
+<tr><td><b>Betriebsstrom und Sicherung</b><br>(Abschnitt~2)</td><td>\(I_B\)~=~3500~W / 230~V = 15,2~A<br>nächste Sicherung: 16~A</td><td class="c"><b>B16</b></td></tr>
+<tr><td><b>Strombelastbarkeit</b><br>(Abschnitt~2)</td><td>1,5~mm² bei Verlegeart C: 16~A ≤ 19,5~A</td><td class="c"><b>1,5~mm²</b></td></tr>
+<tr><td><b>Spannungsfall</b><br>(Abschnitt~3)</td><td>\(A\)~=~2 · 25~m · 15,2~A / (56 · 6,9~V) = 1,97~mm²</td><td class="c"><b>2,5~mm²</b></td></tr>
+<tr><td><b>Kurzschluss und Abschaltung</b><br>(Abschnitt~4)</td><td>1,5~mm²: \(Z_S\)~=~0,50~Ω + 0,60~Ω = 1,10~Ω ≤ 1,92~Ω<br>Kurzschlussfestigkeit: 0,44~mm²</td><td class="c"><b>1,5~mm²</b></td></tr>
+</tbody></table>
+<p>Der Spannungsfall entscheidet: Gewählt werden <b>3~×~2,5~mm² mit B16</b>. Die Strombelastbarkeit ist damit reichlich erfüllt (16~A ≤ 27~A).</p>
+<h3>Gegenprobe: mit Steigleitung und warmer Leitung</h3>
+<p class="key keep">Die 3~% gelten ab dem Zähler. Entfallen 0,5~% auf die Steigleitung, bleiben 2,5~% = 5,75~V. Mit warmer Leitung (Faktor~1,2) steigt der nötige Querschnitt weiter:</p>
+<table><colgroup><col style="width:24%"><col style="width:18%"><col style="width:24%"><col></colgroup>
+<thead><tr><th>Fall</th><th class="c">Kalt, volle 3~%</th><th class="c"><span class="n">Warm, mit Steigleitung</span></th><th>Folge</th></tr></thead><tbody>
+<tr><td><b>B13</b>, 13~A, 14~m</td><td class="c">0,94~mm²</td><td class="c">1,36~mm²</td><td><b>1,5~mm²</b> reichen in jedem Fall</td></tr>
+<tr><td><b>B16</b>, 16~A, 14~m</td><td class="c">1,16~mm²</td><td class="c">1,67~mm²</td><td><span class="n">kalt 1,5~mm², sonst <b>2,5~mm²</b></span></td></tr>
+<tr><td><b>3,5~kW</b>, 15,2~A, 25~m</td><td class="c">1,97~mm²</td><td class="c">2,84~mm²</td><td><span class="n">kalt 2,5~mm², sonst <b>4~mm²</b></span></td></tr>
+</tbody></table>
+<p>Auch dieser Rechenweg führt für die 14-m-Leitung zum selben Ergebnis: 1,5~mm² passen zu B13, für B16 mit Reserve sind 2,5~mm² nötig.</p>
+
+<h2>6. Rechtliche Einordnung und „Bestandsschutz“</h2>
 <p>Maßgeblich für elektrische Anlagen ist <b>§~49 EnWG</b>, der die Einhaltung der allgemein anerkannten Regeln der Technik (Normenreihe DIN VDE 0100) vorschreibt. Rechtlich unterscheidet man drei Eingriffsarten:</p>
 <table><colgroup><col style="width:18%"><col style="width:35%"><col></colgroup>
 <thead><tr><th>Eingriffsart</th><th>Technische Umsetzung</th><th>Normenpflicht und Rechtsfolge</th></tr></thead><tbody>
@@ -116,7 +154,7 @@ Da Leitungsschutzschalter der Charakteristik B oder C normativ einen großen Pr�
 <li class="key"><b>Ausstrahlung auf den Verteiler:</b> Beim Auflegen eines neuen Stromkreises auf einen bestehenden Verteilerkasten muss die Anschlussstelle normgerecht und sicher erweitert werden können (ausreichend Platz, saubere Trennung von N und PE). Bei veralteten Verteilungen ohne Platz- oder PE/N-Trennungsreserve wird oft eine Erneuerung der Unterverteilung nötig.</li>
 </ul>
 
-<h2>6. Gesamtfazit für das Beispiel (1,5~mm², 14~m)</h2>
+<h2 style="break-before:page;border-top:0;margin-top:0;padding-top:0">7. Gesamtfazit für das Beispiel (1,5~mm², 14~m)</h2>
 <ul>
 <li class="key"><b>B16</b> ist bei 1,5~mm² auf 14~m nur unter idealen Bedingungen normgerecht (Einzelverlegung unter/auf Putz oder im Rohr an Massivwand ohne Wärmedämmung, keine Häufung, max.~30~°C, geringer Spannungsfall auf der Zuleitung zum Verteiler).</li>
 <li class="key"><b>B13</b> erfüllt bei 1,5~mm² und 14~m alle normativen Anforderungen an Überlastschutz (auch in gedämmter Wand bei Einzelverlegung oder bei leichter Häufung unter Putz/im Rohr), Spannungsfall (1,88~%~kalt / 2,26~%~warm) und Kurzschlussschutz (<span class="n">\(Z_S\)~≤~2,36~Ω</span>) mit sicherer Reserve.</li>

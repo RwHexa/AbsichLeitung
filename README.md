@@ -4,9 +4,9 @@
 
 **Normgerechte Absicherung einer 1,5-mm²-Leitung (14 m): B13 oder B16?**
 
-Eine kurze Abhandlung mit Simulation für Elektrofachkräfte und alle, die es werden. Am Beispiel eines Steckdosenstromkreises mit 3 × 1,5 mm² wird Schritt für Schritt geprüft, welche Sicherung zulässig ist.
+Eine kurze Abhandlung mit Simulation für Elektrofachkräfte und alle, die es werden. Am Beispiel eines Steckdosenstromkreises mit 3 × 1,5 mm² wird Schritt für Schritt geprüft, welche Sicherung zulässig ist, und gezeigt, wie man den Leitungsquerschnitt selbst berechnet.
 
-- 📄 **Abhandlung:** [AbsichLeitung.pdf](AbsichLeitung.pdf) (5 Seiten)
+- 📄 **Abhandlung:** [AbsichLeitung.pdf](AbsichLeitung.pdf) (7 Seiten)
 - ⚡ **Simulation:** [im Browser öffnen](https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR) oder [index.html](index.html) herunterladen und doppelklicken
 
 [![Vorschau der Simulation](bilder/simulation.jpg)](https://claude.ai/artifact/2Q6R1bhMQcZbVcyA8eoheR)
@@ -22,11 +22,25 @@ Eine kurze Abhandlung mit Simulation für Elektrofachkräfte und alle, die es we
 ## Inhalt der Abhandlung
 
 1. Kurzantwort
-2. Überlastschutz nach DIN VDE 0100-430 und DIN VDE 0298-4: Verlegeart, Häufung, Temperatur
-3. Spannungsfall nach DIN 18015-1
-4. Kurzschlussauslösung und Abschaltbedingung nach DIN VDE 0100-410 und 0100-600
-5. Rechtliche Einordnung und „Bestandsschutz“
-6. Gesamtfazit
+2. Überlastschutz nach DIN VDE 0100-430 und DIN VDE 0298-4: Verlegeart, Häufung, Temperatur, Querschnitt nach Strombelastbarkeit
+3. Spannungsfall nach DIN 18015-1, Querschnitt nach Spannungsfall
+4. Kurzschlussauslösung und Abschaltbedingung nach DIN VDE 0100-410 und 0100-600, Kurzschlussfestigkeit der Leitung
+5. Querschnitt berechnen: Schritt für Schritt
+6. Rechtliche Einordnung und „Bestandsschutz“
+7. Gesamtfazit
+
+## Querschnitt berechnen
+
+Sind Verbraucher und Leitungslänge bekannt, ergibt sich der Querschnitt aus drei Prüfungen. Der größte Wert gilt, aufgerundet auf den nächsten Normquerschnitt.
+
+| Prüfung | Rechnung (Wechselstrom) | Beispiel: 3,5 kW, 230 V, 25 m, Verlegeart C |
+|---|---|---|
+| Betriebsstrom | I_B = P / (U · cos φ) | 15,2 A, also B16 |
+| Strombelastbarkeit | I_z (Tabelle) ≥ I_n / (f₁ · f₂) | 1,5 mm² |
+| Spannungsfall | A = 2 · L · I · cos φ / (κ · ΔU) | 1,97 mm², also **2,5 mm²** |
+| Kurzschluss und Abschaltung | Z_S ≤ 2/3 · U₀ / I_a und A ≥ I_k · √t / k | 1,5 mm² |
+
+Das Beispiel gilt für die kalte Leitung und die vollen 3 % Spannungsfall. Mit warmer Leitung und 0,5 % auf der Steigleitung sind 4 mm² nötig; die Gegenprobe steht in Abschnitt 5.
 
 ## Simulation
 
